@@ -228,3 +228,5 @@ Pradinių renginių nuotraukos (`server/seed-images/`) paimtos iš Wikimedia Com
 | `humoras.jpg`    | Carlos Delgado     | CC BY-SA 3.0 | [Stand-up comedy stage](https://commons.wikimedia.org/wiki/File:Stand-up_comedy_-_Stage.jpg) |
 
 `koncertas.jpg` paimta iš [Picsum](https://picsum.photos) (Unsplash licencija).
+
+Viešos dalies viršaus nuotrauka `client/src/assets/hero.jpg` yra ta pati kaip `egle.jpg`, tik didesnė.

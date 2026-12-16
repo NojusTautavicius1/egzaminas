@@ -93,15 +93,19 @@ export default function App() {
           </a>
         </div>
         <div className="container intro">
-          <h1>Renginių programa</h1>
-          <p className="lead mb-0">
-            Raskite renginius pagal kategoriją ir datą. Patikusį renginį
-            įvertinkite žvaigždute.
+          <h1>Kas vyksta mieste</h1>
+          <p className="lead">
+            Koncertai, spektakliai, mugės, sporto varžybos ir užsiėmimai
+            vaikams vienoje vietoje. Renginius skelbia patys organizatoriai, o
+            prieš paskelbiant juos peržiūri administratorius.
           </p>
+          <a className="btn btn-primary btn-lg" href="#renginiai">
+            Žiūrėti programą
+          </a>
         </div>
       </header>
 
-      <main className="container pb-5">
+      <main className="container pb-5" id="renginiai">
         <Filters
           categories={categories}
           categoriesError={categoriesError}
@@ -118,6 +122,36 @@ export default function App() {
           onRate={handleRate}
         />
       </main>
+
+      <footer className="site-footer">
+        <div className="container footer-grid">
+          <section>
+            <h2>Organizuojate renginį?</h2>
+            <p>
+              Užsiregistruokite, užpildykite renginio formą ir įkelkite
+              nuotrauką. Administratorius peržiūri renginį ir jį patvirtina,
+              tada jis atsiranda šioje programoje.
+            </p>
+            <a className="btn btn-outline-light" href={ADMIN_URL}>
+              Skelbti renginį
+            </a>
+          </section>
+          <section>
+            <h2>Kaip naudotis</h2>
+            <p>
+              Pasirinkite kategoriją arba datas, kad matytumėte tik jums
+              įdomius renginius. Patikusį renginį įvertinkite žvaigždute:
+              populiariausi renginiai iškart matomi kitiems.
+            </p>
+          </section>
+        </div>
+        <div className="container">
+          <p className="footer-note">
+            Miesto renginiai, 2026. Nuotraukos iš Wikimedia Commons ir Picsum,
+            autoriai nurodyti projekto apraše.
+          </p>
+        </div>
+      </footer>
     </>
   );
 }
