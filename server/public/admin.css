@@ -338,6 +338,20 @@ a.calendar-number:hover {
   --shine-base: var(--muted);
 }
 
+/* Diena su renginiu: fone renginio nuotrauka, ant jos tamsus sluoksnis, kad baltas tekstas būtų įskaitomas */
+.calendar td.has-image {
+  background: linear-gradient(rgb(0 0 0 / 55%), rgb(0 0 0 / 80%)), var(--day-image) center / cover;
+}
+
+.has-image .calendar-number,
+.calendar td.is-past.has-image .calendar-number {
+  color: #fff;
+}
+
+.has-image .calendar-event {
+  --shine-base: #fff;
+}
+
 /* Telefone kalendorius tampa sąrašu: rodomos tik dienos su renginiais */
 @media (max-width: 720px) {
   .calendar,
@@ -361,6 +375,15 @@ a.calendar-number:hover {
 
   .calendar td.is-today {
     box-shadow: none;
+  }
+
+  .calendar td.has-image {
+    padding: 12px;
+    border-radius: var(--radius);
+  }
+
+  .has-image .calendar-weekday {
+    color: #e5e5e5;
   }
 
   .calendar-weekday {

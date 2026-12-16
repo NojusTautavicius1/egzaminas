@@ -29,7 +29,8 @@
     <% for (let week = 0; week < days.length / 7; week++) { %>
       <tr>
         <% for (const day of days.slice(week * 7, week * 7 + 7)) { %>
-          <td class="<%= day.isCurrentMonth ? '' : 'is-other-month' %> <%= day.isPast ? 'is-past' : '' %> <%= day.isToday ? 'is-today' : '' %> <%= day.events.length ? 'has-events' : '' %>">
+          <td class="<%= day.isCurrentMonth ? '' : 'is-other-month' %> <%= day.isPast ? 'is-past' : '' %> <%= day.isToday ? 'is-today' : '' %> <%= day.events.length ? 'has-events' : '' %> <%= day.coverImage ? 'has-image' : '' %>"
+              <% if (day.coverImage) { %>style="--day-image: url('/uploads/<%= day.coverImage %>')"<% } %>>
             <div class="calendar-day">
               <% if (day.isPast) { %>
                 <span class="calendar-number"><%= day.number %></span>

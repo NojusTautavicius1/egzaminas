@@ -32,19 +32,30 @@ router.get("/", async (req, res) => {
 
   const isAdmin = req.user.role === "admin";
   const [events] = await pool.execute(
-    `SELECT id, title, starts_at, status, user_id
+    `SELECT id, title, starts_at, status, user_id, image_path
      FROM events
      WHERE starts_at >= ? AND starts_at < ? ${isAdmin ? "" : "AND user_id = ?"}
      ORDER BY starts_at`,
     isAdmin ? [start, end] : [start, end, req.user.id],
   );
 
-  const todayKey = toDayKey(new Date());
+  const now = new Date();
+  const todayKey = toDayKey(now);
   const days = [];
   for (let i = 0; i < DAYS_SHOWN; i++) {
     const date = new Date(start);
     date.setDate(start.getDate() + i);
     const key = toDayKey(date);
+    const dayEvents = events.filter((event) => toDayKey(event.starts_at) === key);
+    // Fone rodoma renginio, kurio laikas arčiausiai dabarties, nuotrauka
+    const coverEvent = dayEvents.reduce(
+      (closest, event) =>
+        !closest ||
+        Math.abs(event.starts_at - now) < Math.abs(closest.starts_at - now)
+          ? event
+          : closest,
+      null,
+    );
     days.push({
       key,
       number: date.getDate(),
@@ -52,7 +63,8 @@ router.get("/", async (req, res) => {
       isCurrentMonth: date.getMonth() === firstDay.getMonth(),
       isToday: key === todayKey,
       isPast: key < todayKey,
-      events: events.filter((event) => toDayKey(event.starts_at) === key),
+      events: dayEvents,
+      coverImage: coverEvent?.image_path,
     });
   }
 
