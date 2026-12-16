@@ -1,0 +1,38 @@
+<%- include("partials/head", { title: "Kategorijos" }) %>
+
+<h1 class="h3 mb-3">Kategorijos</h1>
+<% if (deleteError) { %><div class="alert alert-danger" role="alert"><%= deleteError %></div><% } %>
+
+<form class="narrow-form ms-0 mb-4" method="post" action="/admin/categories">
+  <%- include("partials/field", { name: "name", label: "Nauja kategorija", type: "text", value: name, error: nameError, attributes: 'required minlength="2" maxlength="100"' }) %>
+  <button class="btn btn-primary">Pridėti kategoriją</button>
+</form>
+
+<% if (categories.length === 0) { %>
+  <p>Kategorijų dar nėra. Pridėkite pirmą, kad vartotojai galėtų kurti renginius.</p>
+<% } else { %>
+  <table class="table align-middle">
+    <thead>
+      <tr>
+        <th>Pavadinimas</th>
+        <th>Renginių</th>
+        <th>Veiksmai</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% for (const category of categories) { %>
+        <tr>
+          <td><%= category.name %></td>
+          <td><%= category.event_count %></td>
+          <td>
+            <form method="post" action="/admin/categories/<%= category.id %>/delete" onsubmit="return confirm('Ištrinti kategoriją?')">
+              <button class="btn btn-outline-danger btn-sm">Ištrinti</button>
+            </form>
+          </td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+<% } %>
+
+<%- include("partials/foot") %>

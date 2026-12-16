@@ -1,0 +1,45 @@
+<%- include("partials/head", { title: "Vartotojai" }) %>
+
+<h1 class="h3 mb-3">Vartotojai</h1>
+
+<div class="table-responsive">
+  <table class="table align-middle">
+    <thead>
+      <tr>
+        <th>Vardas</th>
+        <th>El. paštas</th>
+        <th>Rolė</th>
+        <th>Renginių</th>
+        <th>Būsena</th>
+        <th>Veiksmai</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% for (const listedUser of users) { %>
+        <tr>
+          <td><%= listedUser.name %></td>
+          <td><%= listedUser.email %></td>
+          <td><%= listedUser.role === "admin" ? "Administratorius" : "Vartotojas" %></td>
+          <td><%= listedUser.event_count %></td>
+          <td>
+            <% if (listedUser.is_blocked) { %>
+              <span class="badge text-bg-danger">Užblokuotas</span>
+            <% } else { %>
+              <span class="badge text-bg-success">Aktyvus</span>
+            <% } %>
+          </td>
+          <td>
+            <% if (listedUser.id !== user.id) { %>
+              <form method="post" action="/admin/users/<%= listedUser.id %>/block">
+                <input type="hidden" name="blocked" value="<%= listedUser.is_blocked ? 0 : 1 %>">
+                <button class="btn btn-outline-secondary btn-sm"><%= listedUser.is_blocked ? "Atblokuoti" : "Blokuoti" %></button>
+              </form>
+            <% } %>
+          </td>
+        </tr>
+      <% } %>
+    </tbody>
+  </table>
+</div>
+
+<%- include("partials/foot") %>
