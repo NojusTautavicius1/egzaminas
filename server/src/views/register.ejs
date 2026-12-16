@@ -1,0 +1,17 @@
+<%- include("partials/head", { title: "Registracija" }) %>
+
+<div class="narrow-form">
+  <h1 class="h3 mb-3">Registracija</h1>
+
+  <form method="post" action="/register">
+    <%- include("partials/field", { name: "name", label: "Vardas", type: "text", value: values.name, error: errors.name, attributes: 'required minlength="2" maxlength="100" autocomplete="name"' }) %>
+    <%- include("partials/field", { name: "email", label: "El. paštas", type: "email", value: values.email, error: errors.email, attributes: 'required maxlength="255" autocomplete="email"' }) %>
+    <%- include("partials/field", { name: "password", label: "Slaptažodis (bent 8 simboliai)", type: "password", value: "", error: errors.password, attributes: 'required minlength="8" autocomplete="new-password"' }) %>
+    <%- include("partials/field", { name: "passwordRepeat", label: "Pakartokite slaptažodį", type: "password", value: "", error: errors.passwordRepeat, attributes: 'required minlength="8" autocomplete="new-password"' }) %>
+    <button class="btn btn-primary w-100">Sukurti paskyrą</button>
+  </form>
+
+  <p class="mt-3">Jau turite paskyrą? <a href="/">Prisijunkite</a></p>
+</div>
+
+<%- include("partials/foot") %>

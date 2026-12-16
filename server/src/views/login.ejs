@@ -1,0 +1,16 @@
+<%- include("partials/head", { title: "Prisijungimas" }) %>
+
+<div class="narrow-form">
+  <h1 class="h3 mb-3">Prisijungimas</h1>
+  <% if (error) { %><div class="alert alert-danger" role="alert"><%= error %></div><% } %>
+
+  <form method="post" action="/login">
+    <%- include("partials/field", { name: "email", label: "El. paštas", type: "email", value: email, error: null, attributes: 'required autocomplete="email"' }) %>
+    <%- include("partials/field", { name: "password", label: "Slaptažodis", type: "password", value: "", error: null, attributes: 'required autocomplete="current-password"' }) %>
+    <button class="btn btn-primary w-100">Prisijungti</button>
+  </form>
+
+  <p class="mt-3">Neturite paskyros? <a href="/register">Užsiregistruokite</a></p>
+</div>
+
+<%- include("partials/foot") %>

@@ -1,0 +1,12 @@
+<div class="mb-3">
+  <label class="form-label" for="<%= name %>"><%= label %></label>
+  <input
+    class="form-control<%= error ? ' is-invalid' : '' %>"
+    id="<%= name %>"
+    name="<%= name %>"
+    type="<%= type %>"
+    value="<%= value %>"
+    <%- attributes %>
+  >
+  <% if (error) { %><div class="invalid-feedback"><%= error %></div><% } %>
+</div>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="lt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> | Renginių administravimas</title>
+  <link rel="stylesheet" href="/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="/admin.css">
+  <link rel="icon" href="data:,">
+</head>
+<body>
+  <header class="border-bottom glass">
+    <nav class="container d-flex flex-wrap align-items-center gap-3 py-2">
+      <a class="col-12 col-md-auto me-md-auto fw-semibold text-decoration-none" href="/">Renginių administravimas</a>
+      <% if (locals.user) { %>
+        <a href="/admin/events">Renginiai</a>
+        <a href="/admin/events/new">Naujas renginys</a>
+        <% if (user.role === "admin") { %>
+          <a href="/admin/categories">Kategorijos</a>
+          <a href="/admin/users">Vartotojai</a>
+        <% } %>
+        <span class="text-body-secondary">
+          <%= user.name %> (<%= user.role === "admin" ? "administratorius" : "vartotojas" %>)
+        </span>
+        <form method="post" action="/logout">
+          <button class="btn btn-outline-secondary btn-sm">Atsijungti</button>
+        </form>
+      <% } %>
+    </nav>
+  </header>
+  <main class="container py-4">
+    <% if (locals.flash) { %><div class="alert alert-success" role="status"><%= flash %></div><% } %>
