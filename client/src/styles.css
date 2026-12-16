@@ -42,25 +42,56 @@ body {
   padding-block: 16px;
 }
 
-/* Užvedus pelę per žodį iš kairės į dešinę perbėga oranžinė šviesa */
 .brand {
+  --shine-base: #fff;
   font-size: 1.125rem;
   font-weight: 700;
+}
+
+/* Viena animacija visur: užvedus pelę šviesa perbėga iš kairės į dešinę.
+   Nuorodose ji eina per tekstą, mygtukuose per visą mygtuką. */
+a:not(.btn) {
   color: transparent;
   text-decoration: none;
-  background: linear-gradient(90deg, #fff 40%, #fdba74 50%, #fff 60%) 100% 0 / 250% 100%;
+  background: linear-gradient(90deg, var(--shine-base, var(--accent)) 40%, #fdba74 50%, var(--shine-base, var(--accent)) 60%) 100% 0 / 250% 100%;
   -webkit-background-clip: text;
   background-clip: text;
   transition: background-position 0.6s ease;
 }
 
-.brand:hover,
-.brand:focus-visible {
+a:not(.btn):hover,
+a:not(.btn):focus-visible {
   background-position: 0 0;
 }
 
+.btn,
+.star-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::after,
+.star-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgb(253 186 116 / 50%) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+
+.btn:hover:not(:disabled)::after,
+.btn:focus-visible::after,
+.star-button:hover:not(:disabled)::after,
+.star-button:focus-visible::after {
+  transform: translateX(100%);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .brand {
+  a,
+  .btn::after,
+  .star-button::after {
     transition: none;
   }
 }
