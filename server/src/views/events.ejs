@@ -1,0 +1,85 @@
+<%- include("partials/head", { title: "Renginiai" }) %>
+
+<% const STATUSES = {
+  pending: { label: "Laukia patvirtinimo", badge: "text-bg-warning" },
+  approved: { label: "Patvirtintas", badge: "text-bg-success" },
+  blocked: { label: "Užblokuotas", badge: "text-bg-danger" },
+} %>
+<% const isAdmin = user.role === "admin" %>
+
+<div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+  <h1 class="h3 mb-0 me-auto"><%= isAdmin ? "Visi renginiai" : "Mano renginiai" %></h1>
+
+  <% if (isAdmin) { %>
+    <form class="d-flex gap-2" method="get" action="/admin/events">
+      <label class="visually-hidden" for="status">Būsena</label>
+      <select class="form-select" id="status" name="status">
+        <option value="">Visos būsenos</option>
+        <% for (const [value, { label }] of Object.entries(STATUSES)) { %>
+          <option value="<%= value %>" <%= value === statusFilter ? "selected" : "" %>><%= label %></option>
+        <% } %>
+      </select>
+      <button class="btn btn-outline-secondary">Rodyti</button>
+    </form>
+  <% } %>
+
+  <a class="btn btn-primary" href="/admin/events/new">Naujas renginys</a>
+</div>
+
+<% if (events.length === 0) { %>
+  <p><%= statusFilter ? "Renginių su šia būsena nėra." : "Renginių dar nėra." %></p>
+<% } else { %>
+  <div class="table-responsive glass p-3">
+    <table class="table align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Nuotrauka</th>
+          <th>Pavadinimas</th>
+          <th>Kategorija</th>
+          <th>Laikas</th>
+          <th>Vieta</th>
+          <% if (isAdmin) { %><th>Autorius</th><% } %>
+          <th>Būsena</th>
+          <th>Veiksmai</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% for (const event of events) { %>
+          <tr>
+            <td><img class="event-thumb" src="/uploads/<%= event.image_path %>" alt="" width="96" height="60"></td>
+            <td><%= event.title %></td>
+            <td><%= event.category %></td>
+            <td><%= formatDate(event.starts_at) %></td>
+            <td><%= event.location %></td>
+            <% if (isAdmin) { %><td><%= event.author %></td><% } %>
+            <td><span class="badge <%= STATUSES[event.status].badge %>"><%= STATUSES[event.status].label %></span></td>
+            <td>
+              <div class="d-flex flex-wrap gap-2">
+                <% if (event.user_id === user.id) { %>
+                  <a class="btn btn-outline-secondary btn-sm" href="/admin/events/<%= event.id %>/edit">Redaguoti</a>
+                <% } %>
+                <% if (isAdmin && event.status !== "approved") { %>
+                  <form method="post" action="/admin/events/<%= event.id %>/status">
+                    <input type="hidden" name="status" value="approved">
+                    <button class="btn btn-outline-success btn-sm">Patvirtinti</button>
+                  </form>
+                <% } %>
+                <% if (isAdmin && event.status !== "blocked") { %>
+                  <form method="post" action="/admin/events/<%= event.id %>/status">
+                    <input type="hidden" name="status" value="blocked">
+                    <button class="btn btn-outline-secondary btn-sm">Blokuoti</button>
+                  </form>
+                <% } %>
+                <form method="post" action="/admin/events/<%= event.id %>/delete" onsubmit="return confirm('Ištrinti renginį?')">
+                  <button class="btn btn-outline-danger btn-sm">Ištrinti</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+<% } %>
+
+<%- include("partials/foot") %>

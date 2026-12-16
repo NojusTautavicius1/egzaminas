@@ -1,0 +1,44 @@
+<% const isEdit = Boolean(eventId) %>
+<% const heading = isEdit ? "Renginio redagavimas" : "Naujas renginys" %>
+<%- include("partials/head", { title: heading }) %>
+
+<div class="narrow-form">
+  <h1 class="h3 mb-3"><%= heading %></h1>
+  <% if (isEdit) { %>
+    <p class="text-body-secondary">Išsaugojus pakeitimus renginys vėl lauks administratoriaus patvirtinimo.</p>
+  <% } %>
+
+  <form method="post" action="<%= isEdit ? `/admin/events/${eventId}/edit` : '/admin/events/new' %>" enctype="multipart/form-data">
+    <%- include("partials/field", { name: "title", label: "Pavadinimas", type: "text", value: values.title, error: errors.title, attributes: 'required minlength="3" maxlength="120"' }) %>
+
+    <div class="mb-3">
+      <label class="form-label" for="categoryId">Kategorija</label>
+      <select class="form-select<%= errors.categoryId ? ' is-invalid' : '' %>" id="categoryId" name="categoryId" required>
+        <option value="">Pasirinkite kategoriją</option>
+        <% for (const category of categories) { %>
+          <option value="<%= category.id %>" <%= String(category.id) === values.categoryId ? "selected" : "" %>><%= category.name %></option>
+        <% } %>
+      </select>
+      <% if (errors.categoryId) { %><div class="invalid-feedback"><%= errors.categoryId %></div><% } %>
+    </div>
+
+    <%- include("partials/field", { name: "startsAt", label: "Data ir laikas", type: "datetime-local", value: values.startsAt, error: errors.startsAt, attributes: `required min="${minStartsAt}"` }) %>
+    <%- include("partials/field", { name: "location", label: "Vieta", type: "text", value: values.location, error: errors.location, attributes: 'required minlength="2" maxlength="150"' }) %>
+
+    <div class="mb-3">
+      <% if (isEdit) { %>
+        <img class="event-preview mb-2" src="/uploads/<%= currentImage %>" alt="Dabartinė renginio nuotrauka" width="320" height="200">
+      <% } %>
+      <label class="form-label" for="image">
+        <%= isEdit ? "Nauja nuotrauka (nebūtina)" : "Nuotrauka" %>: JPG, PNG arba WEBP, iki 2 MB
+      </label>
+      <input class="form-control<%= errors.image ? ' is-invalid' : '' %>" id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp" <%= isEdit ? "" : "required" %>>
+      <% if (errors.image) { %><div class="invalid-feedback"><%= errors.image %></div><% } %>
+    </div>
+
+    <button class="btn btn-primary"><%= isEdit ? "Išsaugoti pakeitimus" : "Sukurti renginį" %></button>
+    <a class="btn btn-link" href="/admin/events">Atšaukti</a>
+  </form>
+</div>
+
+<%- include("partials/foot") %>
