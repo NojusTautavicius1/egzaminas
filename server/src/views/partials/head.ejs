@@ -9,17 +9,18 @@
   <link rel="icon" href="data:,">
 </head>
 <body>
-  <header class="border-bottom glass">
+  <header class="site-header">
     <nav class="container d-flex flex-wrap align-items-center gap-3 py-2">
       <a class="col-12 col-md-auto me-md-auto fw-semibold text-decoration-none" href="/">Renginių administravimas</a>
       <% if (locals.user) { %>
         <a href="/admin/events">Renginiai</a>
         <a href="/admin/events/new">Naujas renginys</a>
+        <a href="/admin/calendar">Kalendorius</a>
         <% if (user.role === "admin") { %>
           <a href="/admin/categories">Kategorijos</a>
           <a href="/admin/users">Vartotojai</a>
         <% } %>
-        <span class="text-body-secondary">
+        <span class="header-user">
           <%= user.name %> (<%= user.role === "admin" ? "administratorius" : "vartotojas" %>)
         </span>
         <form method="post" action="/logout">

@@ -84,7 +84,14 @@ router.get("/", async (req, res) => {
   res.render("events", { events, statusFilter });
 });
 
-router.get("/new", (req, res) => renderEventForm(res, { values: EMPTY_FORM }));
+// Iš kalendoriaus ateina ?date=2026-12-21, tada laukas užpildomas ta diena 18:00
+router.get("/new", (req, res) => {
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(req.query.date ?? "")
+    ? req.query.date
+    : "";
+  const startsAt = date ? `${date}T18:00` : "";
+  renderEventForm(res, { values: { ...EMPTY_FORM, startsAt } });
+});
 
 router.post("/new", readImage, async (req, res) => {
   const values = readEventForm(req.body);

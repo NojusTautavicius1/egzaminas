@@ -23,9 +23,9 @@
           <td><%= listedUser.event_count %></td>
           <td>
             <% if (listedUser.is_blocked) { %>
-              <span class="badge text-bg-danger">Užblokuotas</span>
+              <span class="status status-blocked">Užblokuotas</span>
             <% } else { %>
-              <span class="badge text-bg-success">Aktyvus</span>
+              <span class="status status-approved">Aktyvus</span>
             <% } %>
           </td>
           <td>

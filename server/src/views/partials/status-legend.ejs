@@ -1,0 +1,5 @@
+<ul class="status-legend" aria-label="Būsenų reikšmės">
+  <% for (const [value, label] of Object.entries(STATUSES)) { %>
+    <li><span class="status status-<%= value %>"><%= label %></span></li>
+  <% } %>
+</ul>

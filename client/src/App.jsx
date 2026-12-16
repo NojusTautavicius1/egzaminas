@@ -4,6 +4,7 @@ import EventList from "./components/EventList.jsx";
 import Filters from "./components/Filters.jsx";
 
 const RATED_KEY = "ratedEvents";
+const ADMIN_URL = import.meta.env.VITE_ADMIN_URL ?? "http://localhost:3000";
 
 // Filtrai skaitomi iš adreso, todėl perkrovus puslapį ar pasidalijus nuoroda jie išlieka
 function readFiltersFromUrl() {
@@ -81,30 +82,42 @@ export default function App() {
   }
 
   return (
-    <main className="container py-4">
-      <header className="mb-4">
-        <h1>Miesto renginiai</h1>
-        <p className="lead mb-0">
-          Raskite renginius pagal kategoriją ir datą. Patikusį renginį
-          įvertinkite žvaigždute.
-        </p>
+    <>
+      <header className="site-header">
+        <div className="container site-bar">
+          <a className="brand" href="/">
+            Miesto renginiai
+          </a>
+          <a className="btn btn-primary" href={ADMIN_URL}>
+            Skelbti renginį
+          </a>
+        </div>
+        <div className="container intro">
+          <h1>Renginių programa</h1>
+          <p className="lead mb-0">
+            Raskite renginius pagal kategoriją ir datą. Patikusį renginį
+            įvertinkite žvaigždute.
+          </p>
+        </div>
       </header>
 
-      <Filters
-        categories={categories}
-        categoriesError={categoriesError}
-        filters={filters}
-        onChange={setFilters}
-      />
+      <main className="container pb-5">
+        <Filters
+          categories={categories}
+          categoriesError={categoriesError}
+          filters={filters}
+          onChange={setFilters}
+        />
 
-      <EventList
-        events={result.events}
-        error={result.error}
-        isLoading={isLoading}
-        onRetry={() => setAttempt((current) => current + 1)}
-        ratedIds={ratedIds}
-        onRate={handleRate}
-      />
-    </main>
+        <EventList
+          events={result.events}
+          error={result.error}
+          isLoading={isLoading}
+          onRetry={() => setAttempt((current) => current + 1)}
+          ratedIds={ratedIds}
+          onRate={handleRate}
+        />
+      </main>
+    </>
   );
 }

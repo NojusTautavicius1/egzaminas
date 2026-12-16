@@ -14,7 +14,7 @@ export default function Filters({
 
   return (
     <form
-      className="filters mb-4"
+      className="filters mb-2"
       role="search"
       onSubmit={(event) => event.preventDefault()}
     >

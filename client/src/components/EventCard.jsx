@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { formatDateTime, formatRatings } from "../format.js";
+import { formatDateParts, formatDateTime, formatRatings } from "../format.js";
 
-export default function EventCard({ event, index = 0, isRated, onRate }) {
+export default function EventCard({ event, isRated, onRate }) {
   const [isRating, setIsRating] = useState(false);
   const [error, setError] = useState(null);
+  const date = formatDateParts(event.startsAt);
 
   async function handleRate() {
     setIsRating(true);
@@ -18,8 +19,19 @@ export default function EventCard({ event, index = 0, isRated, onRate }) {
   }
 
   return (
-    <li className="event-card glass" style={{ "--i": Math.min(index, 5) }}>
+    <li className="event">
+      <time
+        className="event-date"
+        dateTime={event.startsAt}
+        title={formatDateTime(event.startsAt)}
+      >
+        <span className="event-day">{date.day}</span>
+        <span>{date.month}</span>
+        <span>{date.time}</span>
+      </time>
+
       <img
+        className="event-image"
         src={event.imageUrl}
         alt=""
         width="400"
@@ -28,16 +40,11 @@ export default function EventCard({ event, index = 0, isRated, onRate }) {
       />
 
       <div className="event-info">
-        <h2>{event.title}</h2>
-        <p className="text-body-secondary mb-1">{event.category}</p>
-        <p className="mb-1">
-          <time dateTime={event.startsAt}>
-            {formatDateTime(event.startsAt)}
-          </time>
-        </p>
-        <p className="mb-0">{event.location}</p>
+        <p className="event-category">{event.category}</p>
+        <h3>{event.title}</h3>
+        <p className="event-location">{event.location}</p>
         {error && (
-          <p className="text-danger small mb-0" role="alert">
+          <p className="event-error" role="alert">
             {error}
           </p>
         )}
@@ -50,16 +57,19 @@ export default function EventCard({ event, index = 0, isRated, onRate }) {
         </p>
         <button
           type="button"
-          className={`star-button${isRated ? " is-rated" : ""}`}
+          className="star-button"
           onClick={handleRate}
           disabled={isRated || isRating}
+          aria-pressed={isRated}
           aria-label={
             isRated
-              ? `Jau įvertinote „${event.title}"`
-              : `Įvertinti „${event.title}"`
+              ? `Jau įvertinote „${event.title}“`
+              : `Įvertinti „${event.title}“`
           }
         >
-          ★
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" />
+          </svg>
         </button>
       </div>
     </li>

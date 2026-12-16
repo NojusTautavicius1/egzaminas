@@ -1,16 +1,23 @@
 <%- include("partials/head", { title: "Prisijungimas" }) %>
 
-<div class="narrow-form">
-  <h1 class="h3 mb-3">Prisijungimas</h1>
-  <% if (error) { %><div class="alert alert-danger" role="alert"><%= error %></div><% } %>
+<div class="auth">
+  <div class="auth-intro">
+    <h1>Miesto renginiai</h1>
+    <p>Skelbkite savo renginius ir sekite, ar administratorius juos patvirtino. Patvirtinti renginiai rodomi viešame kalendoriuje.</p>
+  </div>
 
-  <form method="post" action="/login">
-    <%- include("partials/field", { name: "email", label: "El. paštas", type: "email", value: email, error: null, attributes: 'required autocomplete="email"' }) %>
-    <%- include("partials/field", { name: "password", label: "Slaptažodis", type: "password", value: "", error: null, attributes: 'required autocomplete="current-password"' }) %>
-    <button class="btn btn-primary w-100">Prisijungti</button>
-  </form>
+  <div class="auth-form">
+    <h2>Prisijungimas</h2>
+    <% if (error) { %><div class="alert alert-danger" role="alert"><%= error %></div><% } %>
 
-  <p class="mt-3">Neturite paskyros? <a href="/register">Užsiregistruokite</a></p>
+    <form method="post" action="/login">
+      <%- include("partials/field", { name: "email", label: "El. paštas", type: "email", value: email, error: null, attributes: 'required autocomplete="email"' }) %>
+      <%- include("partials/field", { name: "password", label: "Slaptažodis", type: "password", value: "", error: null, attributes: 'required autocomplete="current-password"' }) %>
+      <button class="btn btn-primary w-100">Prisijungti</button>
+    </form>
+
+    <p class="mt-3 mb-0">Neturite paskyros? <a href="/register">Užsiregistruokite</a></p>
+  </div>
 </div>
 
 <%- include("partials/foot") %>

@@ -202,9 +202,22 @@ client/
 
 ## Žinomi apribojimai
 
-- Dizaino prototipo užduotyje nebuvo, todėl kortelė sudėta taip: nuotrauka kairėje, informacija viduryje, reitingas ir ★ dešinėje.
+- Dizaino prototipo užduotyje nebuvo, todėl renginys rodomas eilute: data kairėje, tada nuotrauka, informacija, o reitingas ir žvaigždutė dešinėje.
 - Vienas įvertinimas renginiui saugomas naršyklės `localStorage`. Išvalius naršyklės duomenis galima įvertinti dar kartą, nes lankytojai neturi paskyrų.
 - Sesijos ir nesėkmingų prisijungimų skaitiklis laikomi serverio atmintyje: perkrovus serverį reikia prisijungti iš naujo.
 - Viešai rodomi tik dar neįvykę renginiai.
 - Administravimo lentelės telefone slenka horizontaliai savo rėmelyje.
-- Pradinių renginių nuotraukos paimtos iš [Picsum](https://picsum.photos) (Unsplash licencija) ir nėra teminės.
+
+## Nuotraukų šaltiniai
+
+Pradinių renginių nuotraukos (`server/seed-images/`) paimtos iš Wikimedia Commons:
+
+| Failas           | Autorius           | Licencija    | Šaltinis                                                                                          |
+| ---------------- | ------------------ | ------------ | ------------------------------------------------------------------------------------------------- |
+| `begimas.jpg`    | Wil540 art         | CC BY 4.0    | [Runners NYC Marathon](https://commons.wikimedia.org/wiki/File:Runners_NYC_Marathon_Clinton_Hill_2024.jpg) |
+| `festivalis.jpg` | Powermelon         | CC0          | [Street Musician's Day, 2008](https://commons.wikimedia.org/wiki/File:Vidas_Bareikis_@_Street_Musician%27s_Day,_2008.jpg) |
+| `teatras.jpg`    | MichalPL           | CC BY-SA 4.0 | [Nowy Theatre in Zabrze](https://commons.wikimedia.org/wiki/File:Main_stage_in_Nowy_Theatre_in_Zabrze,_June_2021.jpg) |
+| `krepsinis.jpg`  | Jeremy Nacario     | CC BY-SA 4.0 | [Street Basketball](https://commons.wikimedia.org/wiki/File:Street_Basketball.JPG)                |
+| `paroda.jpg`     | MaolOeun Sumiaseo  | CC BY-SA 4.0 | [Art painting exhibition hall](https://commons.wikimedia.org/wiki/File:HKCL_%E9%A6%99%E6%B8%AF%E4%B8%AD%E5%A4%AE%E5%9C%96%E6%9B%B8%E9%A4%A8_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_art_painting_exhibition_hall_interior_n_visitors_January_2019_SSG_01.jpg) |
+
+`koncertas.jpg` paimta iš [Picsum](https://picsum.photos) (Unsplash licencija).

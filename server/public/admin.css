@@ -1,42 +1,81 @@
-/* Bootstrap spalvos pakeistos viena akcento spalva, kad sąsaja neatrodytų kaip numatytasis šablonas */
+/* Tos pačios spalvos kaip viešoje dalyje, kad abi dalys atrodytų kaip viena programa */
 :root {
-  --accent: #0f766e;
-  --accent-dark: #115e59;
-  --bs-primary: var(--accent);
-  --bs-primary-rgb: 15, 118, 110;
-  --bs-link-color: var(--accent);
-  --bs-link-color-rgb: 15, 118, 110;
-  --bs-link-hover-color-rgb: 17, 94, 89;
-  --bs-body-font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
-  --bs-border-radius: 0.375rem;
+  --ink: #161616;
+  --muted: #5e5e5e;
+  --line: #e2e2e2;
+  --accent: #c2410c;
+  --accent-dark: #9a3412;
+  --radius: 4px;
 
-  --glass-bg: rgba(255,255,255,.55);
-  --glass-border: rgba(255,255,255,.35);
-  --blur: 18px;
-  --ease: cubic-bezier(.22,1,.36,1);
-  --dur: 220ms;
+  --bs-body-font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --bs-body-color: var(--ink);
+  --bs-border-radius: var(--radius);
+  --bs-border-radius-sm: var(--radius);
+  --bs-border-color: #8a8a8a;
+  --bs-primary: var(--accent);
+  --bs-primary-rgb: 194, 65, 12;
+  --bs-link-color: var(--accent);
+  --bs-link-color-rgb: 194, 65, 12;
+  --bs-link-hover-color-rgb: 154, 52, 18;
 }
 
 body {
-  min-height: 100vh;
-  background: linear-gradient(135deg, #e0f2f1 0%, #c8e6c9 60%, #e8f5e9 100%);
+  line-height: 1.5;
 }
 
-.glass {
-  background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(var(--blur)) saturate(160%);
-  backdrop-filter: blur(var(--blur)) saturate(160%);
-  border: 1px solid var(--glass-border) !important;
-  box-shadow: 0 4px 24px rgba(0,0,0,.08);
-  border-radius: 16px;
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
 }
 
-header.glass {
-  position: sticky;
-  top: 0;
-  z-index: 100;
+h1 {
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
+/* Tamsi juosta su navigacija, kaip viešoje dalyje */
+.site-header {
+  color: #fff;
+  background: var(--ink);
+  border-bottom: 4px solid var(--accent);
+}
+
+.site-header a {
+  text-decoration: none;
+}
+
+.header-user {
+  color: #c9c9c9;
+}
+
+.site-header .btn-outline-secondary {
+  --bs-btn-color: #fff;
+  --bs-btn-border-color: #8a8a8a;
+  --bs-btn-hover-bg: #fff;
+  --bs-btn-hover-color: var(--ink);
+}
+
+/* Užvedus pelę per žodį iš kairės į dešinę perbėga oranžinė šviesa */
+.site-header a {
+  color: transparent;
+  background: linear-gradient(90deg, #fff 40%, #fdba74 50%, #fff 60%) 100% 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-position 0.6s ease;
+}
+
+.site-header a:hover,
+.site-header a:focus-visible {
+  background-position: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header a {
+    transition: none;
+  }
+}
+
+/* Mygtukai ir laukai */
 .btn-primary {
   --bs-btn-bg: var(--accent);
   --bs-btn-border-color: var(--accent);
@@ -44,17 +83,8 @@ header.glass {
   --bs-btn-hover-border-color: var(--accent-dark);
   --bs-btn-active-bg: var(--accent-dark);
   --bs-btn-active-border-color: var(--accent-dark);
-}
-
-.form-control:focus,
-.form-select:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 0.25rem rgb(15 118 110 / 25%);
-}
-
-.form-control,
-.form-select {
-  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  --bs-btn-disabled-bg: var(--accent);
+  --bs-btn-disabled-border-color: var(--accent);
 }
 
 .btn,
@@ -63,13 +93,268 @@ header.glass {
   min-height: 44px;
 }
 
-.btn {
-  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgb(194 65 12 / 20%);
+}
+
+.form-label {
+  font-weight: 600;
 }
 
 .narrow-form {
   max-width: 420px;
-  margin-inline: auto;
+  margin: 48px auto 0;
+}
+
+/* Prisijungimas: kairėje kam skirta sistema, dešinėje forma */
+.auth {
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 64px;
+  align-items: center;
+  min-height: calc(100vh - 160px);
+}
+
+.auth-intro h1 {
+  font-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem);
+  line-height: 1.05;
+}
+
+.auth-intro p {
+  max-width: 40ch;
+  margin-top: 16px;
+  font-size: 1.125rem;
+  color: var(--muted);
+}
+
+.auth-form {
+  padding-left: 48px;
+  border-left: 3px solid var(--ink);
+}
+
+.auth-form h2 {
+  margin-bottom: 24px;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+@media (max-width: 860px) {
+  .auth {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    min-height: 0;
+    padding-top: 16px;
+  }
+
+  .auth-form {
+    padding: 24px 0 0;
+    border-left: 0;
+    border-top: 3px solid var(--ink);
+  }
+}
+
+/* Lentelė: eilutės atskirtos linijomis */
+.table {
+  --bs-table-border-color: var(--line);
+}
+
+.table th {
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom-color: var(--ink);
+}
+
+/* Būsena: spalvota lemputė ir žodis, kad suprastų ir tas, kas neskiria spalvų */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.status::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--status-color);
+  box-shadow: 0 0 0 3px var(--status-glow);
+}
+
+.status-approved {
+  --status-color: #16a34a;
+  --status-glow: #dcfce7;
+}
+
+.status-pending {
+  --status-color: #eab308;
+  --status-glow: #fef9c3;
+}
+
+.status-blocked {
+  --status-color: #dc2626;
+  --status-glow: #fee2e2;
+}
+
+.status-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 0;
+  margin-bottom: 16px;
+  font-size: 0.875rem;
+  color: var(--muted);
+  list-style: none;
+}
+
+/* Iš kalendoriaus atidaryta renginio eilutė paryškinama */
+tr:target > td {
+  background: #fff7ed;
+}
+
+/* Mėnesio kalendorius */
+.calendar-hint {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.calendar {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.calendar th {
+  padding: 8px;
+  font-weight: 600;
+  color: var(--muted);
+  text-align: left;
+  border-bottom: 3px solid var(--ink);
+}
+
+.calendar abbr {
+  text-decoration: none;
+}
+
+.calendar td {
+  height: 120px;
+  padding: 6px;
+  vertical-align: top;
+  border: 1px solid var(--line);
+}
+
+.calendar td.is-other-month {
+  background: #fafafa;
+}
+
+.calendar td.is-past .calendar-number {
+  color: var(--muted);
+}
+
+.calendar td.is-today {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.calendar-day {
+  margin-bottom: 4px;
+}
+
+.calendar-number {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+  border-radius: 50%;
+}
+
+a.calendar-number:hover {
+  color: #fff;
+  background: var(--accent);
+}
+
+.is-today .calendar-number {
+  color: #fff;
+  background: var(--accent);
+}
+
+.calendar-weekday {
+  display: none;
+}
+
+.calendar-events {
+  display: grid;
+  gap: 4px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.calendar-event {
+  align-items: flex-start;
+  width: 100%;
+  padding: 2px 4px;
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: var(--ink);
+  white-space: normal;
+  text-decoration: none;
+  border-radius: var(--radius);
+}
+
+.calendar-event::before {
+  flex-shrink: 0;
+  margin-top: 3px;
+  width: 9px;
+  height: 9px;
+}
+
+.calendar-event:hover {
+  background: #f4f4f3;
+}
+
+.is-past .calendar-event {
+  color: var(--muted);
+}
+
+/* Telefone kalendorius tampa sąrašu: rodomos tik dienos su renginiais */
+@media (max-width: 720px) {
+  .calendar,
+  .calendar tbody,
+  .calendar tr,
+  .calendar td {
+    display: block;
+    height: auto;
+  }
+
+  .calendar thead,
+  .calendar td:not(.has-events) {
+    display: none;
+  }
+
+  .calendar td {
+    padding: 12px 0;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .calendar td.is-today {
+    box-shadow: none;
+  }
+
+  .calendar-weekday {
+    display: inline;
+    margin-left: 8px;
+    color: var(--muted);
+  }
+
+  .calendar-event {
+    font-size: 1rem;
+  }
 }
 
 .event-preview {
@@ -79,7 +364,7 @@ header.glass {
   height: auto;
   aspect-ratio: 8 / 5;
   object-fit: cover;
-  border-radius: var(--bs-border-radius);
+  border-radius: var(--radius);
 }
 
 .event-thumb {
@@ -87,16 +372,5 @@ header.glass {
   height: auto;
   aspect-ratio: 8 / 5;
   object-fit: cover;
-  border-radius: var(--bs-border-radius);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
-}
-
-@supports not (backdrop-filter: blur(1px)) {
-  .glass { background: rgba(255,255,255,.92); }
+  border-radius: var(--radius);
 }

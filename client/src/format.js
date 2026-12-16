@@ -14,3 +14,15 @@ export const formatDateTime = (date) =>
     dateStyle: "long",
     timeStyle: "short",
   });
+
+export const formatMonth = (date) =>
+  new Date(date).toLocaleString("lt-LT", { month: "long", year: "numeric" });
+
+export function formatDateParts(date) {
+  const value = new Date(date);
+  return {
+    day: value.toLocaleString("lt-LT", { day: "numeric" }),
+    month: value.toLocaleString("lt-LT", { month: "long" }),
+    time: value.toLocaleString("lt-LT", { hour: "2-digit", minute: "2-digit" }),
+  };
+}

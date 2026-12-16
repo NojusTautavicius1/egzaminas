@@ -1,39 +1,107 @@
-/* Ta pati akcento spalva kaip administravime, kad abi dalys atrodytų kaip viena programa */
+/* Miesto afišų charakteris: balta, beveik juoda ir viena plytų oranžinė akcento spalva */
 :root {
-  --accent: #0f766e;
-  --accent-dark: #115e59;
-  --line: #dee2e6;
-  --muted: #5c636a;
-  --radius: 0.375rem;
-  --bs-body-font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
-  --bs-border-radius: var(--radius);
+  --ink: #161616;
+  --muted: #5e5e5e;
+  --line: #e2e2e2;
+  --surface: #f4f4f3;
+  --accent: #c2410c;
+  --accent-dark: #9a3412;
+  --danger: #b42318;
+  --radius: 4px;
 
-  --glass-bg: rgba(255,255,255,.55);
-  --glass-border: rgba(255,255,255,.35);
-  --blur: 18px;
-  --ease: cubic-bezier(.22,1,.36,1);
-  --dur: 220ms;
+  --bs-body-font-family: system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+  --bs-body-font-size: 1rem;
+  --bs-body-color: var(--ink);
+  --bs-border-radius: var(--radius);
+  --bs-border-color: #8a8a8a;
+  --bs-link-color-rgb: 194, 65, 12;
 }
 
 body {
-  min-height: 100vh;
-  background: linear-gradient(135deg, #e0f2f1 0%, #c8e6c9 60%, #e8f5e9 100%);
+  line-height: 1.5;
 }
 
-.glass {
-  background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(var(--blur)) saturate(160%);
-  backdrop-filter: blur(var(--blur)) saturate(160%);
-  border: 1px solid var(--glass-border);
-  box-shadow: 0 4px 24px rgba(0,0,0,.08);
-  border-radius: 16px;
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Tamsi antraštė kaip afišoje */
+.site-header {
+  color: #fff;
+  background: var(--ink);
+  border-bottom: 6px solid var(--accent);
+}
+
+.site-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 16px;
+}
+
+/* Užvedus pelę per žodį iš kairės į dešinę perbėga oranžinė šviesa */
+.brand {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: transparent;
+  text-decoration: none;
+  background: linear-gradient(90deg, #fff 40%, #fdba74 50%, #fff 60%) 100% 0 / 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: background-position 0.6s ease;
+}
+
+.brand:hover,
+.brand:focus-visible {
+  background-position: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand {
+    transition: none;
+  }
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--accent);
+  --bs-btn-border-color: var(--accent);
+  --bs-btn-hover-bg: var(--accent-dark);
+  --bs-btn-hover-border-color: var(--accent-dark);
+  --bs-btn-active-bg: var(--accent-dark);
+  --bs-btn-active-border-color: var(--accent-dark);
+  font-weight: 600;
+}
+
+.intro {
+  padding-block: 56px 48px;
+}
+
+.site-header .lead {
+  color: #c9c9c9;
+}
+
+.site-header :focus-visible {
+  outline-color: #fff;
 }
 
 h1 {
-  font-size: clamp(1.75rem, 1.4rem + 1.6vw, 2.5rem);
-  line-height: 1.15;
+  font-size: clamp(2.25rem, 1.5rem + 3.5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
 }
 
+.lead {
+  max-width: 56ch;
+  margin-top: 12px;
+  font-size: 1.125rem;
+  color: var(--muted);
+}
+
+/* Filtrai */
 .form-control,
 .form-select,
 .btn {
@@ -43,61 +111,77 @@ h1 {
 .form-control:focus,
 .form-select:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 0.25rem rgb(15 118 110 / 25%);
-  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  box-shadow: 0 0 0 3px rgb(194 65 12 / 20%);
+}
+
+.form-label {
+  font-weight: 600;
 }
 
 .filters {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 12px 16px;
-  align-items: end;
-  padding: 16px;
-}
-
-.event-list {
-  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: 16px;
-  padding: 0;
-  list-style: none;
+  align-items: end;
+  padding-block: 24px;
+  border-bottom: 1px solid var(--line);
 }
 
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: .45; }
+/* Renginių programa: data, nuotrauka, aprašymas, įvertinimas */
+.event-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  transition: opacity 0.2s;
 }
 
 .event-list[aria-busy="true"] {
-  animation: pulse 1.4s var(--ease) infinite;
+  opacity: 0.5;
 }
 
-@keyframes card-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to   { opacity: 1; transform: translateY(0); }
+.month-title {
+  margin: 40px 0 0;
+  padding-bottom: 8px;
+  font-size: 1.75rem;
+  font-weight: 800;
+  border-bottom: 3px solid var(--ink);
 }
 
-/* Nuotrauka kairėje, informacija viduryje, reitingas ir žvaigždutė dešinėje */
-.event-card {
+.events {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.event {
   display: grid;
-  grid-template-columns: 200px 1fr auto;
-  gap: 16px;
+  grid-template-columns: 72px 240px 1fr auto;
+  gap: 24px;
   align-items: center;
-  padding: 12px;
-  animation: card-in var(--dur) var(--ease) both;
-  animation-delay: calc(var(--i, 0) * 40ms);
-  transition: transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+  padding-block: 24px;
+  border-bottom: 1px solid var(--line);
 }
 
-.event-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 32px rgba(0,0,0,.12);
+.event-date {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  color: var(--muted);
 }
 
-.event-card img {
+.event-day {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.event-image {
   width: 100%;
   height: auto;
   aspect-ratio: 8 / 5;
   object-fit: cover;
+  background: var(--surface);
   border-radius: var(--radius);
 }
 
@@ -106,85 +190,102 @@ h1 {
   overflow-wrap: anywhere;
 }
 
-.event-info h2 {
-  font-size: 1.25rem;
-  line-height: 1.3;
-  margin-bottom: 4px;
+.event-info p {
+  margin: 0;
 }
 
+.event-category {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.event-info h3 {
+  margin: 4px 0;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.event-location {
+  color: var(--muted);
+}
+
+.event-error {
+  margin-top: 8px;
+  color: var(--danger);
+}
+
+/* Įvertinimas dešinėje */
 .event-rating {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
 }
 
 .rating-count {
   margin: 0;
   font-size: 1.5rem;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1;
 }
 
 .star-button {
+  display: grid;
+  place-items: center;
   width: 48px;
   height: 48px;
-  font-size: 1.5rem;
-  line-height: 1;
   color: var(--accent);
   background: #fff;
   border: 2px solid var(--accent);
   border-radius: 50%;
-  transition: color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+
+.star-button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
 }
 
 .star-button:hover:not(:disabled) {
+  background: var(--surface);
+}
+
+.star-button[aria-pressed="true"] {
   color: #fff;
   background: var(--accent);
 }
 
-.star-button:focus-visible {
-  outline: 3px solid var(--accent-dark);
-  outline-offset: 2px;
-  transition: outline-offset var(--dur) var(--ease);
+.star-button[aria-pressed="true"] svg {
+  fill: currentColor;
 }
 
-@keyframes star-pop {
-  0%   { transform: scale(1); }
-  50%  { transform: scale(1.25); }
-  100% { transform: scale(1); }
-}
-
-.star-button.is-rated {
-  color: #fff;
-  background: var(--accent);
-  animation: star-pop 300ms var(--ease) forwards;
-}
-
-.star-button:disabled:not(.is-rated) {
+.star-button:disabled:not([aria-pressed="true"]) {
   opacity: 0.6;
 }
 
-@media (max-width: 576px) {
-  .event-card {
-    grid-template-columns: 96px 1fr auto;
-    gap: 12px;
-    padding: 8px;
+/* Telefone nuotrauka per visą plotį, data ir įvertinimas po ja */
+@media (max-width: 640px) {
+  .intro {
+    padding-block: 32px;
   }
 
-  .event-info h2 {
-    font-size: 1.05rem;
+  .event {
+    grid-template-columns: 56px 1fr auto;
+    gap: 16px;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-delay: 0ms !important;
+  .event-image {
+    grid-column: 1 / -1;
+    grid-row: 1;
   }
-}
 
-@supports not (backdrop-filter: blur(1px)) {
-  .glass { background: rgba(255,255,255,.92); }
+  .event-day {
+    font-size: 2rem;
+  }
+
+  .event-info h3 {
+    font-size: 1.25rem;
+  }
 }

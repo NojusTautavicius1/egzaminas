@@ -1,4 +1,20 @@
+import { formatMonth } from "../format.js";
 import EventCard from "./EventCard.jsx";
+
+// Renginiai jau surikiuoti pagal datą, todėl užtenka lyginti su paskutine grupe
+function groupByMonth(events) {
+  const groups = [];
+  for (const event of events) {
+    const month = formatMonth(event.startsAt);
+    const last = groups.at(-1);
+    if (last && last.month === month) {
+      last.events.push(event);
+    } else {
+      groups.push({ month, events: [event] });
+    }
+  }
+  return groups;
+}
 
 export default function EventList({
   events,
@@ -34,17 +50,24 @@ export default function EventList({
     );
   }
 
+  // Keičiant filtrus senas sąrašas lieka pritemdytas, kad puslapis nešokinėtų
   return (
-    <ul className="event-list" aria-busy={isLoading}>
-      {events.map((event, i) => (
-        <EventCard
-          key={event.id}
-          event={event}
-          index={i}
-          isRated={ratedIds.includes(event.id)}
-          onRate={onRate}
-        />
+    <div className="event-list" aria-busy={isLoading}>
+      {groupByMonth(events).map((group) => (
+        <section key={group.month}>
+          <h2 className="month-title">{group.month}</h2>
+          <ul className="events">
+            {group.events.map((event) => (
+              <EventCard
+                key={event.id}
+                event={event}
+                isRated={ratedIds.includes(event.id)}
+                onRate={onRate}
+              />
+            ))}
+          </ul>
+        </section>
       ))}
-    </ul>
+    </div>
   );
 }

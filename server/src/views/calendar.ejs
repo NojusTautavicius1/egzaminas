@@ -1,0 +1,62 @@
+<%- include("partials/head", { title: "Kalendorius" }) %>
+
+<% const WEEKDAYS = [
+  ["Pr", "Pirmadienis"], ["An", "Antradienis"], ["Tr", "Trečiadienis"], ["Kt", "Ketvirtadienis"],
+  ["Pn", "Penktadienis"], ["Št", "Šeštadienis"], ["Sk", "Sekmadienis"],
+] %>
+
+<div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+  <h1 class="h3 mb-0 me-auto">Kalendorius: <%= title %></h1>
+  <nav class="d-flex gap-2" aria-label="Mėnesiai">
+    <a class="btn btn-outline-secondary" href="/admin/calendar?month=<%= prevMonth %>">Ankstesnis</a>
+    <a class="btn btn-outline-secondary" href="/admin/calendar">Šiandien</a>
+    <a class="btn btn-outline-secondary" href="/admin/calendar?month=<%= nextMonth %>">Kitas</a>
+  </nav>
+</div>
+
+<%- include("partials/status-legend") %>
+<p class="calendar-hint">Paspauskite renginį, kad jį atidarytumėte. Paspauskite šiandienos ar vėlesnės dienos skaičių, kad sukurtumėte renginį tai dienai.</p>
+
+<table class="calendar">
+  <thead>
+    <tr>
+      <% for (const [short, full] of WEEKDAYS) { %>
+        <th scope="col"><abbr title="<%= full %>"><%= short %></abbr></th>
+      <% } %>
+    </tr>
+  </thead>
+  <tbody>
+    <% for (let week = 0; week < days.length / 7; week++) { %>
+      <tr>
+        <% for (const day of days.slice(week * 7, week * 7 + 7)) { %>
+          <td class="<%= day.isCurrentMonth ? '' : 'is-other-month' %> <%= day.isPast ? 'is-past' : '' %> <%= day.isToday ? 'is-today' : '' %> <%= day.events.length ? 'has-events' : '' %>">
+            <div class="calendar-day">
+              <% if (day.isPast) { %>
+                <span class="calendar-number"><%= day.number %></span>
+              <% } else { %>
+                <a class="calendar-number" href="/admin/events/new?date=<%= day.key %>" aria-label="Naujas renginys <%= day.key %>"><%= day.number %></a>
+              <% } %>
+              <span class="calendar-weekday"><%= day.weekday %>, <%= day.key %></span>
+            </div>
+
+            <% if (day.events.length) { %>
+              <ul class="calendar-events">
+                <% for (const event of day.events) { %>
+                  <li>
+                    <a class="calendar-event status status-<%= event.status %>"
+                       href="<%= event.user_id === user.id ? `/admin/events/${event.id}/edit` : `/admin/events#event-${event.id}` %>"
+                       title="<%= STATUSES[event.status] %>">
+                      <span><strong><%= formatTime(event.starts_at) %></strong> <%= event.title %></span>
+                    </a>
+                  </li>
+                <% } %>
+              </ul>
+            <% } %>
+          </td>
+        <% } %>
+      </tr>
+    <% } %>
+  </tbody>
+</table>
+
+<%- include("partials/foot") %>

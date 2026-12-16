@@ -6,6 +6,7 @@ import { errorHandler, notFound } from "./middleware/errors.js";
 import { UPLOAD_DIR } from "./middleware/upload.js";
 import apiRouter from "./routes/api.js";
 import authRouter from "./routes/auth.js";
+import calendarRouter from "./routes/calendar.js";
 import categoriesRouter from "./routes/categories.js";
 import eventsRouter from "./routes/events.js";
 import usersRouter from "./routes/users.js";
@@ -19,6 +20,14 @@ app.set("view engine", "ejs");
 app.set("views", path.join(import.meta.dirname, "views"));
 app.locals.formatDate = (date) =>
   date.toLocaleString("lt-LT", { dateStyle: "medium", timeStyle: "short" });
+app.locals.formatTime = (date) =>
+  date.toLocaleString("lt-LT", { hour: "2-digit", minute: "2-digit" });
+// Būsenų pavadinimai vienoje vietoje: juos naudoja sąrašas, kalendorius ir legenda
+app.locals.STATUSES = {
+  approved: "Patvirtintas",
+  pending: "Laukia patvirtinimo",
+  blocked: "Užblokuotas",
+};
 
 app.use(express.urlencoded());
 app.use(express.json());
@@ -52,6 +61,7 @@ app.use((req, res, next) => {
 app.use(authRouter);
 app.use("/admin", requireLogin);
 app.use("/admin/events", eventsRouter);
+app.use("/admin/calendar", calendarRouter);
 app.use("/admin/categories", requireAdmin, categoriesRouter);
 app.use("/admin/users", requireAdmin, usersRouter);
 
