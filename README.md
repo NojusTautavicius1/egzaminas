@@ -73,6 +73,8 @@ Paskyras sukuria `npm run seed`. Slaptažodžiai yra ne kode, o jūsų `server/.
 | --------------- | -------------------- | ------------------------ | ---------------- |
 | Administravimas | `admin@renginiai.lt` | `ADMIN_PASSWORD` reikšmė | administratorius |
 | Administravimas | `jonas@renginiai.lt` | `USER_PASSWORD` reikšmė  | vartotojas       |
+| Administravimas | `ruta@`, `tomas@`, `ieva@renginiai.lt` | `USER_PASSWORD` reikšmė | vartotojai |
+| Administravimas | `mantas@renginiai.lt` | `USER_PASSWORD` reikšmė | užblokuotas vartotojas |
 | Vieša dalis     | prisijungti nereikia |                          | lankytojas       |
 
 Naują vartotojo paskyrą galima susikurti per „Užsiregistruokite“ prisijungimo puslapyje.
@@ -219,5 +221,10 @@ Pradinių renginių nuotraukos (`server/seed-images/`) paimtos iš Wikimedia Com
 | `teatras.jpg`    | MichalPL           | CC BY-SA 4.0 | [Nowy Theatre in Zabrze](https://commons.wikimedia.org/wiki/File:Main_stage_in_Nowy_Theatre_in_Zabrze,_June_2021.jpg) |
 | `krepsinis.jpg`  | Jeremy Nacario     | CC BY-SA 4.0 | [Street Basketball](https://commons.wikimedia.org/wiki/File:Street_Basketball.JPG)                |
 | `paroda.jpg`     | MaolOeun Sumiaseo  | CC BY-SA 4.0 | [Art painting exhibition hall](https://commons.wikimedia.org/wiki/File:HKCL_%E9%A6%99%E6%B8%AF%E4%B8%AD%E5%A4%AE%E5%9C%96%E6%9B%B8%E9%A4%A8_CWB_%E9%8A%85%E9%91%BC%E7%81%A3_Causeway_Bay_art_painting_exhibition_hall_interior_n_visitors_January_2019_SSG_01.jpg) |
+| `egle.jpg`       | Pofka              | CC BY-SA 4.0 | [Christmas tree, Vilnius Cathedral Square](https://commons.wikimedia.org/wiki/File:Christmas_tree_(Vilnius_Cathedral_Square,_2019).jpg) |
+| `muge.jpg`       | Dietmar Rabich     | CC BY-SA 4.0 | [Weihnachtsmarkt am Münsterplatz, Bonn](https://commons.wikimedia.org/wiki/File:Bonn,_Weihnachtsmarkt_am_M%C3%BCnsterplatz_--_2023_--_1577.jpg) |
+| `dirbtuves.jpg`  | Shixart1985        | CC BY 2.0    | [Craft workshop for children](https://commons.wikimedia.org/wiki/File:Craft_activity_at_a_workshop_where_children_make_colorful_soap_and_use_molds.jpg) |
+| `maistas.jpg`    | Kgbo               | CC BY-SA 4.0 | [Food stalls in Kraków](https://commons.wikimedia.org/wiki/File:Food_stalls_in_Little_Market_Square_in_Krak%C3%B3w,_Poland,_2019,_01.jpg) |
+| `humoras.jpg`    | Carlos Delgado     | CC BY-SA 3.0 | [Stand-up comedy stage](https://commons.wikimedia.org/wiki/File:Stand-up_comedy_-_Stage.jpg) |
 
 `koncertas.jpg` paimta iš [Picsum](https://picsum.photos) (Unsplash licencija).
